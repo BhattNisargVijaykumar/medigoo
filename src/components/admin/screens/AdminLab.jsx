@@ -1,7 +1,53 @@
-import React from 'react';
-import { Plus, FlaskConical, MoreVertical } from 'lucide-react';
+import React, { useState } from 'react';
+import { Plus, FlaskConical, MoreVertical, X } from 'lucide-react';
 
 export default function AdminLab() {
+  const [showModal, setShowModal] = useState(false);
+  const [tests, setTests] = useState([
+    {
+      id: 1,
+      name: 'Complete Blood Count (CBC)',
+      category: 'Hematology',
+      price: '500',
+      sampleType: 'Blood',
+      status: 'Active'
+    },
+    {
+      id: 2,
+      name: 'Lipid Profile',
+      category: 'Biochemistry',
+      price: '850',
+      sampleType: 'Blood',
+      status: 'Active'
+    }
+  ]);
+
+  const [formData, setFormData] = useState({
+    name: '',
+    category: 'Hematology',
+    price: '',
+    sampleType: 'Blood',
+    tat: 'Same Day'
+  });
+
+  const handleSave = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.price) return;
+
+    const newTest = {
+      id: tests.length + 1,
+      name: formData.name,
+      category: formData.category,
+      price: formData.price,
+      sampleType: formData.sampleType,
+      status: 'Active'
+    };
+
+    setTests([newTest, ...tests]);
+    setFormData({ name: '', category: 'Hematology', price: '', sampleType: 'Blood', tat: 'Same Day' });
+    setShowModal(false);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -9,7 +55,10 @@ export default function AdminLab() {
           <h2 className="text-lg font-bold text-slate-800">Lab Management</h2>
           <p className="text-xs text-slate-500">Manage lab tests, pricing and test categories.</p>
         </div>
-        <button className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 shadow-xs self-start sm:self-auto">
+        <button
+          onClick={() => setShowModal(true)}
+          className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-xs self-start sm:self-auto cursor-pointer transition-all"
+        >
           <Plus className="w-4 h-4" /> Add Test
         </button>
       </div>
@@ -17,11 +66,11 @@ export default function AdminLab() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
           <p className="text-xs text-slate-500 font-medium">Total Tests</p>
-          <p className="text-2xl font-extrabold text-slate-800 mt-1">124</p>
+          <p className="text-2xl font-extrabold text-slate-800 mt-1">{tests.length}</p>
         </div>
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-          <p className="text-xs text-slate-500 font-medium">Active</p>
-          <p className="text-2xl font-extrabold text-emerald-600 mt-1">118</p>
+          <p className="text-xs text-slate-500 font-medium">Active Tests</p>
+          <p className="text-2xl font-extrabold text-emerald-600 mt-1">{tests.length}</p>
         </div>
       </div>
 
@@ -33,28 +82,145 @@ export default function AdminLab() {
                 <th className="py-3 px-4 w-12">#</th>
                 <th className="py-3 px-4">Test Name</th>
                 <th className="py-3 px-4">Category</th>
+                <th className="py-3 px-4">Sample Type</th>
                 <th className="py-3 px-4">Price (₹)</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              <tr className="hover:bg-slate-50">
-                <td className="py-3 px-4 font-mono text-slate-400">1</td>
-                <td className="py-3 px-4 font-semibold text-slate-800 flex items-center gap-2">
-                  <FlaskConical className="w-4 h-4 text-blue-600" /> Complete Blood Count (CBC)
-                </td>
-                <td className="py-3 px-4 text-slate-600">Hematology</td>
-                <td className="py-3 px-4 font-bold text-slate-900">500</td>
-                <td className="py-3 px-4">
-                  <span className="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded text-[11px]">Active</span>
-                </td>
-                <td className="py-3 px-4 text-right"><MoreVertical className="w-4 h-4 text-slate-400" /></td>
-              </tr>
+              {tests.map((test, idx) => (
+                <tr key={test.id} className="hover:bg-slate-50">
+                  <td className="py-3 px-4 font-mono text-slate-400">{idx + 1}</td>
+                  <td className="py-3 px-4 font-semibold text-slate-800 flex items-center gap-2">
+                    <FlaskConical className="w-4 h-4 text-blue-600" /> {test.name}
+                  </td>
+                  <td className="py-3 px-4 text-slate-600">{test.category}</td>
+                  <td className="py-3 px-4 text-slate-500">{test.sampleType}</td>
+                  <td className="py-3 px-4 font-bold text-slate-900">₹{test.price}</td>
+                  <td className="py-3 px-4">
+                    <span className="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded text-[11px]">{test.status}</span>
+                  </td>
+                  <td className="py-3 px-4 text-right"><MoreVertical className="w-4 h-4 text-slate-400 cursor-pointer hover:text-slate-600" /></td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       </div>
+
+      {/* Add Test Popover / Modal */}
+      {showModal && (
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="flex items-center gap-2.5">
+                <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
+                  <FlaskConical className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">Add Laboratory Test</h3>
+                  <p className="text-xs text-slate-500">Add test catalog entry with pricing</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowModal(false)}
+                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSave} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Test Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder="e.g. Thyroid Profile (T3, T4, TSH)"
+                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                  <select
+                    value={formData.category}
+                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                    className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  >
+                    <option>Hematology</option>
+                    <option>Biochemistry</option>
+                    <option>Pathology</option>
+                    <option>Radiology</option>
+                    <option>Microbiology</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Sample Type</label>
+                  <select
+                    value={formData.sampleType}
+                    onChange={(e) => setFormData({ ...formData, sampleType: e.target.value })}
+                    className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  >
+                    <option>Blood</option>
+                    <option>Urine</option>
+                    <option>Swab</option>
+                    <option>Sputum</option>
+                    <option>Tissue</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Price / Fee (₹) *</label>
+                  <input
+                    type="number"
+                    required
+                    value={formData.price}
+                    onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                    placeholder="650"
+                    className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Turnaround Time</label>
+                  <select
+                    value={formData.tat}
+                    onChange={(e) => setFormData({ ...formData, tat: e.target.value })}
+                    className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  >
+                    <option>2 Hours</option>
+                    <option>Same Day</option>
+                    <option>24 Hours</option>
+                    <option>48 Hours</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setShowModal(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition-colors"
+                >
+                  Save Lab Test
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -58,7 +58,7 @@ export default function TenantManagement() {
               <tr className="hover:bg-slate-50/60 transition-colors">
                 <td className="py-3 px-4 font-mono text-slate-400">1</td>
                 <td className="py-3 px-4 font-semibold text-slate-800">Sunrise Care Clinic</td>
-                <td className="py-3 px-4 font-mono text-blue-600">sunrise.medigo.com</td>
+                <td className="py-3 px-4 font-mono text-blue-600">sunrise.medigoo.fit</td>
                 <td className="py-3 px-4 text-slate-600">dr.sharma@sunrise.com</td>
                 <td className="py-3 px-4">
                   <span className="bg-slate-100 text-slate-700 font-medium px-2 py-0.5 rounded border border-slate-200">

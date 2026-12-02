@@ -24,7 +24,7 @@ import RecVisitors from './screens/RecVisitors';
 import RecCampaigns from './screens/RecCampaigns';
 import RecFeedback from './screens/RecFeedback';
 
-export default function ReceptionPortal({ switchToSuperAdmin }) {
+export default function ReceptionPortal({ switchToSuperAdmin, currentUser, onLogout }) {
   const [activeRecScreen, setActiveRecScreen] = useState('rec-dashboard');
 
   const renderRecScreen = () => {
@@ -67,6 +67,8 @@ export default function ReceptionPortal({ switchToSuperAdmin }) {
           activeRecScreen={activeRecScreen}
           setActiveRecScreen={setActiveRecScreen}
           switchToSuperAdmin={switchToSuperAdmin}
+          currentUser={currentUser}
+          onLogout={onLogout}
         />
 
         <main className="flex-1 overflow-y-auto p-6 md:p-8">

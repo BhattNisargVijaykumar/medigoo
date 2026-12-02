@@ -15,7 +15,7 @@ import PharmaExpiry from './screens/PharmaExpiry';
 import PharmaReports from './screens/PharmaReports';
 import PharmaSettings from './screens/PharmaSettings';
 
-export default function PharmacyPortal({ switchToSuperAdmin }) {
+export default function PharmacyPortal({ switchToSuperAdmin, currentUser, onLogout }) {
   const [activePharmaScreen, setActivePharmaScreen] = useState('pharma-dashboard');
 
   const renderPharmaScreen = () => {
@@ -49,6 +49,8 @@ export default function PharmacyPortal({ switchToSuperAdmin }) {
           activePharmaScreen={activePharmaScreen}
           setActivePharmaScreen={setActivePharmaScreen}
           switchToSuperAdmin={switchToSuperAdmin}
+          currentUser={currentUser}
+          onLogout={onLogout}
         />
 
         <main className="flex-1 overflow-y-auto p-6 md:p-8">

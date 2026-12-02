@@ -19,7 +19,7 @@ import PatientOtherFeatures from './screens/PatientOtherFeatures';
 import PatientProfileSettings from './screens/PatientProfileSettings';
 import PatientTelemedicine from './screens/PatientTelemedicine';
 
-export default function PatientPortal({ switchToSuperAdmin }) {
+export default function PatientPortal({ switchToSuperAdmin, currentUser, onLogout }) {
   const [activePatientScreen, setActivePatientScreen] = useState('patient-dashboard');
 
   const renderPatientScreen = () => {
@@ -75,6 +75,8 @@ export default function PatientPortal({ switchToSuperAdmin }) {
         <PatientHeader 
           activePatientScreen={activePatientScreen} 
           setActivePatientScreen={setActivePatientScreen} 
+          currentUser={currentUser}
+          onLogout={onLogout}
         />
 
         <main className="flex-1 overflow-y-auto p-6 md:p-8">

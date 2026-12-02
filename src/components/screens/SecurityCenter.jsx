@@ -70,7 +70,7 @@ export default function SecurityCenter() {
             <tbody className="divide-y divide-slate-100">
               <tr className="hover:bg-slate-50">
                 <td className="py-3 px-4 font-mono text-slate-400">1</td>
-                <td className="py-3 px-4 font-semibold text-slate-800">superadmin@medigo.com</td>
+                <td className="py-3 px-4 font-semibold text-slate-800">superadmin@medigoo.fit</td>
                 <td className="py-3 px-4 text-slate-600">Super Admin</td>
                 <td className="py-3 px-4 font-mono text-slate-600">192.168.1.10</td>
                 <td className="py-3 px-4 text-slate-700">Mumbai, India</td>

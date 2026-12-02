@@ -27,7 +27,7 @@ import DocDocuments from './screens/DocDocuments';
 import DocReminders from './screens/DocReminders';
 import DocSettings from './screens/DocSettings';
 
-export default function DoctorPortal({ switchToSuperAdmin }) {
+export default function DoctorPortal({ switchToSuperAdmin, currentUser, onLogout }) {
   const [activeDocScreen, setActiveDocScreen] = useState('doc-dashboard');
 
   const renderDocScreen = () => {
@@ -73,6 +73,8 @@ export default function DoctorPortal({ switchToSuperAdmin }) {
           activeDocScreen={activeDocScreen}
           setActiveDocScreen={setActiveDocScreen}
           switchToSuperAdmin={switchToSuperAdmin}
+          currentUser={currentUser}
+          onLogout={onLogout}
         />
 
         <main className="flex-1 overflow-y-auto p-6 md:p-8">

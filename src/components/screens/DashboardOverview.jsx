@@ -1,35 +1,58 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Building2, Users, DollarSign, CreditCard, TrendingUp, CheckCircle2, UserPlus, FileCheck } from 'lucide-react';
 
 export default function DashboardOverview() {
+  const [stats, setStats] = useState({
+    total_clinics: 0,
+    active_users: 0,
+    active_subscriptions: 0,
+    clinics_by_plan: []
+  });
+
+  useEffect(() => {
+    fetch('/api/stats.php')
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.status === 'success') {
+          setStats({
+            total_clinics: data.total_clinics ?? 0,
+            active_users: data.active_users ?? 0,
+            active_subscriptions: data.active_subscriptions ?? 0,
+            clinics_by_plan: data.clinics_by_plan ?? []
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <div className="space-y-6">
 
       {/* Metric Cards - 1 Row of 4 Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Metric 1 */}
+        {/* Metric 1 - Total Clinics from DB medigo_clinic primary key id count */}
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
           <p className="text-xs text-slate-500 font-medium">Total Clinics</p>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-2xl font-extrabold text-slate-800">124</span>
+            <span className="text-2xl font-extrabold text-slate-800">{stats.total_clinics}</span>
             <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1">
               <TrendingUp className="w-3 h-3" /> +12%
             </span>
           </div>
         </div>
 
-        {/* Metric 2 */}
+        {/* Metric 2 - Active Users from DB medigo_users is_active count */}
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
           <p className="text-xs text-slate-500 font-medium">Active Users</p>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-2xl font-extrabold text-slate-800">2,842</span>
+            <span className="text-2xl font-extrabold text-slate-800">{stats.active_users}</span>
             <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1">
               <TrendingUp className="w-3 h-3" /> +18%
             </span>
           </div>
         </div>
 
-        {/* Metric 3 */}
+        {/* Metric 3 - Monthly Revenue */}
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
           <p className="text-xs text-slate-500 font-medium">Monthly Revenue</p>
           <div className="flex items-baseline justify-between mt-2">
@@ -40,11 +63,11 @@ export default function DashboardOverview() {
           </div>
         </div>
 
-        {/* Metric 4 */}
+        {/* Metric 4 - Active Subscriptions from DB clinic_subscription unique clinic_id count */}
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
           <p className="text-xs text-slate-500 font-medium">Active Subscriptions</p>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-2xl font-extrabold text-slate-800">98</span>
+            <span className="text-2xl font-extrabold text-slate-800">{stats.active_subscriptions}</span>
             <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1">
               <TrendingUp className="w-3 h-3" /> +6%
             </span>
@@ -95,24 +118,29 @@ export default function DashboardOverview() {
           <div className="flex items-center justify-center my-3 relative">
             <div className="w-32 h-32 rounded-full border-8 border-blue-500 border-t-emerald-500 border-r-indigo-500 flex items-center justify-center">
               <div className="text-center">
-                <span className="text-xl font-bold text-slate-800">124</span>
+                <span className="text-xl font-bold text-slate-800">{stats.total_clinics}</span>
                 <span className="text-[10px] text-slate-400 block">Clinics</span>
               </div>
             </div>
           </div>
           <div className="space-y-1.5 text-xs text-slate-600">
-            <div className="flex justify-between items-center">
-              <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-blue-500"/> Basic</span>
-              <span className="font-semibold text-slate-800">48</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-indigo-500"/> Standard</span>
-              <span className="font-semibold text-slate-800">52</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500"/> Premium</span>
-              <span className="font-semibold text-slate-800">24</span>
-            </div>
+            {stats.clinics_by_plan && stats.clinics_by_plan.length > 0 ? (
+              stats.clinics_by_plan.map((item, idx) => {
+                const colors = ['bg-blue-500', 'bg-indigo-500', 'bg-emerald-500', 'bg-purple-500', 'bg-amber-500'];
+                const dotColor = colors[idx % colors.length];
+                return (
+                  <div key={item.name || idx} className="flex justify-between items-center">
+                    <span className="flex items-center gap-2">
+                      <span className={`w-2.5 h-2.5 rounded-full ${dotColor}`} />
+                      {item.name}
+                    </span>
+                    <span className="font-semibold text-slate-800">{item.count}</span>
+                  </div>
+                );
+              })
+            ) : (
+              <div className="text-slate-400 text-center text-xs py-2">No active plans found</div>
+            )}
           </div>
         </div>
       </div>

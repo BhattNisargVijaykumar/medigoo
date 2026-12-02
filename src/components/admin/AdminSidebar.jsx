@@ -36,7 +36,7 @@ export default function AdminSidebar({ activeAdminScreen, setActiveAdminScreen, 
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-base text-white tracking-tight">Medigo</span>
+              <span className="font-bold text-base text-white tracking-tight">Medigoo</span>
             </div>
             <span className="text-[10px] text-cyan-400 font-semibold block">Sunrise Care Clinic</span>
           </div>

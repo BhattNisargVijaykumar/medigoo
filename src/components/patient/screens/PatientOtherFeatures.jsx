@@ -9,7 +9,7 @@ export default function PatientOtherFeatures() {
       <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 rounded-2xl text-white shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <span className="bg-white/20 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full border border-white/30">Referral Program</span>
-          <h3 className="text-lg font-bold mt-2">Refer Friends & Family to Medigo</h3>
+          <h3 className="text-lg font-bold mt-2">Refer Friends & Family to Medigoo</h3>
           <p className="text-xs text-blue-100 mt-1">Get ₹500 health credit for every friend who books an appointment.</p>
         </div>
         <div className="bg-white/10 p-3 rounded-xl border border-white/20 text-center backdrop-blur-xs">

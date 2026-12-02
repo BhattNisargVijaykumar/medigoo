@@ -37,7 +37,7 @@ export default function SystemSettings() {
               <label className="block text-slate-700 font-semibold mb-1">Platform Name *</label>
               <input
                 type="text"
-                defaultValue="Medigo"
+                defaultValue="Medigoo"
                 className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
@@ -46,7 +46,7 @@ export default function SystemSettings() {
               <label className="block text-slate-700 font-semibold mb-1">Platform URL</label>
               <input
                 type="text"
-                defaultValue="https://app.medigo.com"
+                defaultValue="https://app.medigoo.fit"
                 className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
@@ -55,7 +55,7 @@ export default function SystemSettings() {
               <label className="block text-slate-700 font-semibold mb-1">Support Email *</label>
               <input
                 type="email"
-                defaultValue="support@medigo.com"
+                defaultValue="support@medigoo.fit"
                 className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>

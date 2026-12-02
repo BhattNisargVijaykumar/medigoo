@@ -1,9 +1,18 @@
 import React from 'react';
-import { Bell, Search, Calendar } from 'lucide-react';
+import { Bell, Search, Calendar, LogOut } from 'lucide-react';
 import { patientNavItems } from './PatientSidebar';
 
-export default function PatientHeader({ activePatientScreen, setActivePatientScreen }) {
+export default function PatientHeader({ activePatientScreen, setActivePatientScreen, onLogout, currentUser }) {
   const currentNav = patientNavItems.find(item => item.id === activePatientScreen) || patientNavItems[0];
+
+  const handleLogoutClick = () => {
+    if (onLogout) {
+      onLogout();
+    } else {
+      localStorage.removeItem('medigoo_auth');
+      window.location.href = '/';
+    }
+  };
 
   return (
     <header className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-10 shadow-xs">
@@ -21,7 +30,7 @@ export default function PatientHeader({ activePatientScreen, setActivePatientScr
       <div className="flex items-center gap-3">
         <div className="hidden lg:flex items-center gap-2 bg-slate-50 border border-slate-200 text-slate-600 text-xs px-3 py-1.5 rounded-lg">
           <Calendar className="w-3.5 h-3.5 text-slate-400" />
-          <span>Jan 15, 2025</span>
+          <span>Oct 1, 2026</span>
         </div>
 
         <button 
@@ -38,15 +47,23 @@ export default function PatientHeader({ activePatientScreen, setActivePatientScr
           className="flex items-center gap-2 pl-2 border-l border-slate-200 cursor-pointer"
         >
           <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center">
-            RM
+            {currentUser?.name ? currentUser.name.substring(0, 2).toUpperCase() : 'RM'}
           </div>
           <div className="hidden sm:block text-left">
-            <p className="text-xs font-semibold text-slate-800 leading-tight">Rahul Mehta</p>
-            <p className="text-[10px] text-slate-400">Patient #P-8842</p>
+            <p className="text-xs font-semibold text-slate-800 leading-tight">{currentUser?.name || 'Rahul Mehta'}</p>
+            <p className="text-[10px] text-slate-400">{currentUser?.email || 'Patient #P-8842'}</p>
           </div>
         </div>
+
+        {/* Top Right Logout Icon Button */}
+        <button
+          onClick={handleLogoutClick}
+          title="Log Out Session"
+          className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors flex items-center justify-center"
+        >
+          <LogOut className="w-4 h-4" />
+        </button>
       </div>
     </header>
   );
 }
-

@@ -21,12 +21,12 @@ import AdminAudit from './screens/AdminAudit';
 import AdminBackup from './screens/AdminBackup';
 import AdminIntegrations from './screens/AdminIntegrations';
 
-export default function AdminPortal({ switchToSuperAdmin }) {
+export default function AdminPortal({ switchToSuperAdmin, currentUser, onLogout }) {
   const [activeAdminScreen, setActiveAdminScreen] = useState('admin-dashboard');
 
   const renderAdminScreen = () => {
     switch (activeAdminScreen) {
-      case 'admin-dashboard': return <AdminDashboard />;
+      case 'admin-dashboard': return <AdminDashboard setActiveAdminScreen={setActiveAdminScreen} />;
       case 'admin-patients': return <AdminPatients />;
       case 'admin-appointments': return <AdminAppointments />;
       case 'admin-doctors': return <AdminDoctors />;
@@ -61,6 +61,8 @@ export default function AdminPortal({ switchToSuperAdmin }) {
           activeAdminScreen={activeAdminScreen}
           setActiveAdminScreen={setActiveAdminScreen}
           switchToSuperAdmin={switchToSuperAdmin}
+          currentUser={currentUser}
+          onLogout={onLogout}
         />
 
         <main className="flex-1 overflow-y-auto p-6 md:p-8">

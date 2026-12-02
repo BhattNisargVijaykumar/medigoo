@@ -6,21 +6,21 @@ import {
 } from 'lucide-react';
 
 export const navItems = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, num: 1 },
-  { id: 'clinics', label: 'Clinics', icon: Building2, num: 2 },
-  { id: 'subscriptions', label: 'Subscriptions', icon: CreditCard, num: 3 },
-  { id: 'tenants', label: 'Tenants', icon: Users, num: 4 },
-  { id: 'users', label: 'Users', icon: UserCheck, num: 5 },
-  { id: 'revenue', label: 'Revenue', icon: DollarSign, num: 6 },
-  { id: 'features', label: 'Features', icon: ToggleLeft, num: 7 },
-  { id: 'support', label: 'Support', icon: HelpCircle, num: 8 },
-  { id: 'audit-logs', label: 'Audit Logs', icon: FileText, num: 9 },
-  { id: 'settings', label: 'System Settings', icon: Settings, num: 10 },
-  { id: 'notifications', label: 'Notifications', icon: Bell, num: 11 },
-  { id: 'reports', label: 'Reports', icon: BarChart3, num: 12 },
-  { id: 'roles', label: 'Roles & Permissions', icon: ShieldCheck, num: 13 },
-  { id: 'integrations', label: 'API & Integrations', icon: KeyRound, num: 14 },
-  { id: 'security', label: 'Security Center', icon: ShieldAlert, num: 15 },
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'clinics', label: 'Clinics', icon: Building2 },
+  { id: 'subscriptions', label: 'Subscriptions', icon: CreditCard },
+  { id: 'tenants', label: 'Tenants', icon: Users, disabled: true },
+  { id: 'users', label: 'Users', icon: UserCheck },
+  { id: 'revenue', label: 'Revenue', icon: DollarSign },
+  { id: 'features', label: 'Features', icon: ToggleLeft, disabled: true },
+  { id: 'support', label: 'Support', icon: HelpCircle },
+  { id: 'audit-logs', label: 'Audit Logs', icon: FileText, disabled: true },
+  { id: 'settings', label: 'System Settings', icon: Settings },
+  { id: 'notifications', label: 'Notifications', icon: Bell, disabled: true },
+  { id: 'reports', label: 'Reports', icon: BarChart3 },
+  { id: 'roles', label: 'Roles & Permissions', icon: ShieldCheck },
+  { id: 'integrations', label: 'API & Integrations', icon: KeyRound, disabled: true },
+  { id: 'security', label: 'Security Center', icon: ShieldAlert, disabled: true },
 ];
 
 export default function Sidebar({ activeScreen, setActiveScreen }) {
@@ -33,7 +33,7 @@ export default function Sidebar({ activeScreen, setActiveScreen }) {
         </div>
         <div>
           <div className="flex items-center gap-1.5">
-            <span className="font-bold text-lg text-white tracking-tight">Medigo</span>
+            <span className="font-bold text-lg text-white tracking-tight">Medigoo</span>
           </div>
           <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block">Super Admin</span>
         </div>
@@ -44,6 +44,21 @@ export default function Sidebar({ activeScreen, setActiveScreen }) {
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeScreen === item.id;
+
+          if (item.disabled) {
+            return (
+              <div
+                key={item.id}
+                title="This module is currently disabled"
+                className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium opacity-40 cursor-not-allowed text-slate-500 select-none"
+              >
+                <Icon className="w-4 h-4 text-slate-600 shrink-0" />
+                <span className="flex-1 text-left">{item.label}</span>
+                <span className="text-[9px] font-bold bg-slate-800 text-slate-500 px-1.5 py-0.5 rounded border border-slate-700/50">Disabled</span>
+              </div>
+            );
+          }
+
           return (
             <button
               key={item.id}

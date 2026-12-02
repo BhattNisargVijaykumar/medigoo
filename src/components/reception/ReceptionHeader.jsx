@@ -1,9 +1,18 @@
 import React from 'react';
-import { Bell, Search, Calendar } from 'lucide-react';
+import { Bell, Search, Calendar, LogOut } from 'lucide-react';
 import { receptionNavItems } from './ReceptionSidebar';
 
-export default function ReceptionHeader({ activeRecScreen, setActiveRecScreen, switchToSuperAdmin }) {
+export default function ReceptionHeader({ activeRecScreen, setActiveRecScreen, switchToSuperAdmin, onLogout, currentUser }) {
   const currentNav = receptionNavItems.find(item => item.id === activeRecScreen) || receptionNavItems[0];
+
+  const handleLogoutClick = () => {
+    if (onLogout) {
+      onLogout();
+    } else {
+      localStorage.removeItem('medigoo_auth');
+      window.location.href = '/';
+    }
+  };
 
   return (
     <header className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-10 shadow-xs">
@@ -21,7 +30,7 @@ export default function ReceptionHeader({ activeRecScreen, setActiveRecScreen, s
       <div className="flex items-center gap-3">
         <div className="hidden lg:flex items-center gap-2 bg-slate-50 border border-slate-200 text-slate-600 text-xs px-3 py-1.5 rounded-lg">
           <Calendar className="w-3.5 h-3.5 text-slate-400" />
-          <span>Jan 1, 2025 - Jan 31, 2025</span>
+          <span>Oct 1, 2026</span>
         </div>
 
         <button className="relative p-2 text-slate-500 hover:text-slate-800 rounded-lg">
@@ -31,15 +40,23 @@ export default function ReceptionHeader({ activeRecScreen, setActiveRecScreen, s
 
         <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
           <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">
-            R
+            {currentUser?.name ? currentUser.name.substring(0, 1).toUpperCase() : 'R'}
           </div>
           <div className="hidden sm:block text-left">
-            <p className="text-xs font-semibold text-slate-800 leading-tight">Reception</p>
-            <p className="text-[10px] text-slate-400">Front Desk</p>
+            <p className="text-xs font-semibold text-slate-800 leading-tight">{currentUser?.name || 'Reception'}</p>
+            <p className="text-[10px] text-slate-400">{currentUser?.email || 'Front Desk'}</p>
           </div>
         </div>
+
+        {/* Top Right Logout Icon Button */}
+        <button
+          onClick={handleLogoutClick}
+          title="Log Out Session"
+          className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors flex items-center justify-center"
+        >
+          <LogOut className="w-4 h-4" />
+        </button>
       </div>
     </header>
   );
 }
-

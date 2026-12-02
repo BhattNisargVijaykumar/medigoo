@@ -1,13 +1,16 @@
 import React from 'react';
 import { Users, Calendar, DollarSign, Stethoscope, TrendingUp, Bell } from 'lucide-react';
 
-export default function AdminDashboard() {
+export default function AdminDashboard({ setActiveAdminScreen }) {
   return (
     <div className="space-y-6">
 
       {/* Metrics Row - 1 Row of 4 Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div 
+          onClick={() => setActiveAdminScreen && setActiveAdminScreen('admin-patients')}
+          className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs cursor-pointer hover:border-blue-300 transition-colors"
+        >
           <p className="text-xs text-slate-500 font-medium">Total Patients</p>
           <div className="flex items-baseline justify-between mt-2">
             <span className="text-2xl font-extrabold text-slate-800">1,248</span>
@@ -17,7 +20,10 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div 
+          onClick={() => setActiveAdminScreen && setActiveAdminScreen('admin-appointments')}
+          className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs cursor-pointer hover:border-blue-300 transition-colors"
+        >
           <p className="text-xs text-slate-500 font-medium">Appointments</p>
           <div className="flex items-baseline justify-between mt-2">
             <span className="text-2xl font-extrabold text-slate-800">342</span>
@@ -27,7 +33,10 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div 
+          onClick={() => setActiveAdminScreen && setActiveAdminScreen('admin-billing')}
+          className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs cursor-pointer hover:border-blue-300 transition-colors"
+        >
           <p className="text-xs text-slate-500 font-medium">Total Revenue</p>
           <div className="flex items-baseline justify-between mt-2">
             <span className="text-2xl font-extrabold text-slate-800">₹4,85,320</span>
@@ -37,7 +46,10 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+        <div 
+          onClick={() => setActiveAdminScreen && setActiveAdminScreen('admin-doctors')}
+          className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs cursor-pointer hover:border-blue-300 transition-colors"
+        >
           <p className="text-xs text-slate-500 font-medium">Active Doctors</p>
           <div className="flex items-baseline justify-between mt-2">
             <span className="text-2xl font-extrabold text-slate-800">12</span>
@@ -85,7 +97,12 @@ export default function AdminDashboard() {
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
           <div className="flex justify-between items-center mb-3">
             <h3 className="text-sm font-bold text-slate-800">Recent Appointments</h3>
-            <button className="text-xs text-blue-600 font-semibold">View All</button>
+            <button
+              onClick={() => setActiveAdminScreen && setActiveAdminScreen('admin-appointments')}
+              className="text-xs text-blue-600 hover:text-blue-800 font-semibold cursor-pointer transition-colors"
+            >
+              View All
+            </button>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
